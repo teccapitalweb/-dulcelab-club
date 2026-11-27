@@ -1105,6 +1105,8 @@ body{
 <!-- MODIFICADO: se quitó un <link rel="icon"> duplicado que apuntaba a icon-192.png (archivo
      sin reemplazar del clon de BioNova) y competía con el logo real de DulceLab, causando
      que el navegador parpadeara entre los dos íconos. Ahora solo hay una fuente. -->
+<link rel="stylesheet" href="assets/dulcelab-support-premium.css?v=1">
+<link rel="stylesheet" href="assets/dulcelab-support-messages.css?v=1">
 </head>
 <body style="visibility:hidden">
 
@@ -1260,6 +1262,7 @@ window.__signOut = async () => {
 
     <div class="nav-section">
       <div class="nav-label">Cuenta</div>
+      <a class="nav-item" data-section="soporte"><svg class="ic"><use href="#i-mail"/></svg>Buzón privado<span class="nav-item__badge" id="badge-support" hidden aria-label="Mensajes pendientes"></span></a>
       <a class="nav-item" data-section="config"><svg class="ic"><use href="#i-settings"/></svg>Configuración</a>
       <a class="nav-item" id="btn-logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
     </div>
@@ -1290,6 +1293,7 @@ window.__signOut = async () => {
     <a class="mobile-nav__item" data-section="cursos"><svg class="ic"><use href="#i-book"/></svg>Cursos</a>
     <a class="mobile-nav__item" data-section="webinars"><svg class="ic"><use href="#i-broadcast"/></svg>Vivo</a>
     <a class="mobile-nav__item" data-section="miembros"><svg class="ic"><use href="#i-users"/></svg>Miembros</a>
+    <a class="mobile-nav__item" data-section="soporte"><svg class="ic"><use href="#i-mail"/></svg>Buzón</a>
     <a class="mobile-nav__item" data-section="config"><svg class="ic"><use href="#i-settings"/></svg>Config</a>
   </nav>
 
@@ -7389,6 +7393,7 @@ function navigate(section, opts){
   document.querySelectorAll('.nav-item, .mobile-nav__item').forEach(n=>n.classList.remove('is-active'));
   document.querySelectorAll(`[data-section="${section}"]`).forEach(n=>n.classList.add('is-active'));
   const p=document.getElementById('page');
+  window.__seccionActual=section; // lo usa el buzón privado (lecturas y refresco)
   const fn=Pages[section]||Pages.dashboard;
   fn(p);
 
@@ -7743,6 +7748,9 @@ if (window.__currentAdmin) AdminStore.init();
 </script>
 
 
+<script src="assets/dulcelab-support-ui.js?v=1"></script>
+<script src="assets/dulcelab-support-messages.js?v=1"></script>
+<script src="assets/dulcelab-support-admin.js?v=1"></script>
 <script src="pwa.js" defer></script>
 </body>
 </html>

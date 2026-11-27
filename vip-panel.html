@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/onboarding-tour.css?v=1">
+<link rel="stylesheet" href="assets/dulcelab-support-premium.css?v=1">
+<link rel="stylesheet" href="assets/dulcelab-support-messages.css?v=1">
 
 <style>
 /* DulceLab Food VIP · Layout de 3 columnas */
@@ -4010,6 +4012,7 @@ const firebaseConfig = {
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
+window.__auth = auth; // soporte privado
 const db = getFirestore(app);
 window.__db = db;
 // Exponer funciones de Firestore para que el script no-module pueda usarlas
@@ -4565,6 +4568,7 @@ window.__setDisplayName = async (nombre) => {
         <span class="side-user__av" id="side-user-av">IN</span>
         <span class="side-user__info"><b id="side-user-name">Miembro</b><small id="side-user-plan">VIP</small></span>
       </a>
+      <a class="nav-item" data-section="soporte"><svg class="ic"><use href="#i-messages"/></svg>Soporte privado<span class="support-unread-dot" id="support-unread-dot" hidden></span></a>
       <a class="nav-item" data-section="suscripcion"><svg class="ic"><use href="#i-credit-card"/></svg>Suscripción</a>
       <a class="nav-item nav-item--out" id="btn-logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
     </div>
@@ -4841,6 +4845,7 @@ window.__setDisplayName = async (nombre) => {
       <div class="mobile-drawer__section">
         <div class="mobile-drawer__label">Mi cuenta</div>
         <a class="mobile-drawer__item" data-section="perfil"><svg class="ic"><use href="#i-user"/></svg>Mi perfil</a>
+        <a class="mobile-drawer__item" data-section="soporte"><svg class="ic"><use href="#i-messages"/></svg>Soporte privado</a>
         <a class="mobile-drawer__item" data-section="suscripcion"><svg class="ic"><use href="#i-credit-card"/></svg>Suscripción</a>
         <a class="mobile-drawer__item" id="drawer-logout-btn" style="color:#EF4444;"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
       </div>
@@ -5640,7 +5645,7 @@ const ToolPorcion = (function(){
    ═══════════════════════════════════════════════════════════════════ */
 const SECCIONES_VALIDAS_PANEL = [
   'inicio','cursos','certificados','logros','webinars','pdfs','foro',
-  'directorio','canal','perfil','suscripcion','herramientas','retos',
+  'directorio','canal','soporte','perfil','suscripcion','herramientas','retos',
   'tool-costeo','tool-conversor','tool-merma','tool-catering','tool-horno',
   'tool-porcion'
 ];
@@ -5721,7 +5726,7 @@ window.addEventListener('popstate', () => {
 });
 
 function sectionPlaceholder(section){
-  const names={pdfs:'PDFs y material','mes-mayo':'Biblioteca · Mayo 2026','mes-abril':'Biblioteca · Abril 2026','mes-marzo':'Biblioteca · Marzo 2026',foro:'Foro VIP',canal:'Canal',perfil:'Mi perfil',suscripcion:'Suscripción'};
+  const names={pdfs:'PDFs y material','mes-mayo':'Biblioteca · Mayo 2026','mes-abril':'Biblioteca · Abril 2026','mes-marzo':'Biblioteca · Marzo 2026',foro:'Foro VIP',canal:'Canal',soporte:'Soporte privado',perfil:'Mi perfil',suscripcion:'Suscripción'};
   const name=names[section]||section;
   return `<div class="fade-up" style="padding:80px 20px;text-align:center;"><div style="width:80px;height:80px;margin:0 auto 18px;border-radius:20px;background:var(--surface);border:0.5px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--primary);"><svg class="ic ic--xl"><use href="#i-tools"/></svg></div><h2 style="font-size:22px;font-weight:600;letter-spacing:-.4px;margin-bottom:6px;">${name}</h2><p style="color:var(--text-2);max-width:380px;margin:0 auto;line-height:1.55;font-size:13.5px;">Sección en construcción. La entrego en el siguiente sprint.</p><button class="btn btn--ghost" style="margin-top:20px;" onclick="navigateToSection('inicio')">Volver al inicio</button></div>`;
 }
@@ -15977,6 +15982,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="assets/dlf-metricas.js?v=2" defer></script>
+<script src="assets/dulcelab-support-ui.js?v=1" defer></script>
+<script src="assets/dulcelab-support-messages.js?v=1" defer></script>
+<script src="assets/dulcelab-support-member.js?v=1" defer></script>
 <script src="assets/onboarding-tour.js?v=4"></script>
 <script>
 window.DulceLabOnboarding = new window.MembershipTour({
