@@ -54,3 +54,5 @@
 /* Punto de mensajes sin leer (menú lateral del panel) */
 .support-unread-dot{width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--danger,#C1594A);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger,#C1594A) 22%,transparent)}
 .support-unread-dot[hidden]{display:none}
+
+.icon-btn .support-unread-dot{position:absolute;top:7px;right:7px;margin:0}

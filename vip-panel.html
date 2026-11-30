@@ -4563,12 +4563,16 @@ window.__setDisplayName = async (nombre) => {
       <a class="nav-item" data-section="canal"><svg class="ic"><use href="#i-whatsapp"/></svg>Canal</a>
     </div>
 
+    <div class="nav-section">
+      <div class="nav-label">Mi cuenta</div>
+      <a class="nav-item" data-section="soporte"><svg class="ic"><use href="#i-messages"/></svg>Soporte privado</a>
+    </div>
+
     <div class="sidebar__foot">
       <a class="nav-item side-user" data-section="perfil" title="Mi perfil">
         <span class="side-user__av" id="side-user-av">IN</span>
         <span class="side-user__info"><b id="side-user-name">Miembro</b><small id="side-user-plan">VIP</small></span>
       </a>
-      <a class="nav-item" data-section="soporte"><svg class="ic"><use href="#i-messages"/></svg>Soporte privado<span class="support-unread-dot" id="support-unread-dot" hidden></span></a>
       <a class="nav-item" data-section="suscripcion"><svg class="ic"><use href="#i-credit-card"/></svg>Suscripción</a>
       <a class="nav-item nav-item--out" id="btn-logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
     </div>
@@ -4585,6 +4589,10 @@ window.__setDisplayName = async (nombre) => {
       <div class="topbar__right">
         <button class="icon-btn" id="btn-tour-help" data-tour-restart type="button" aria-label="Volver a ver el recorrido guiado" title="Recorrido guiado">
           <span class="tour-help-icon" aria-hidden="true">?</span>
+        </button>
+        <button class="icon-btn" id="btn-private-support" type="button" aria-label="Abrir soporte privado" title="Soporte privado" style="position:relative">
+          <svg class="ic"><use href="#i-messages"/></svg>
+          <span class="support-unread-dot" id="support-unread-dot" hidden></span>
         </button>
         <button class="icon-btn" id="btn-notif" aria-label="Notificaciones">
           <svg class="ic"><use href="#i-bell"/></svg>
